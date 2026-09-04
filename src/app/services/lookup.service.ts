@@ -2,10 +2,12 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { LookupCategory } from '../models/models';
+import { environment } from 'src/environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class LookupService {
-  private baseUrl = 'http://localhost:8080/api/lookups';
+    private baseUrl = `${environment.apiUrl}/lookups`;
+
 
   constructor(private http: HttpClient) {}
 
