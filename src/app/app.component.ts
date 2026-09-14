@@ -17,6 +17,7 @@ export class AppComponent {
   title = 'TSMS';
   navItems = [
     { path: '/customers', label: 'Customers', icon: 'people' },
+    { path: '/callrecords', label: 'Call Records', icon: 'phone_enabled'},
     { path: '/employees', label: 'Employees', icon: 'badge' },
     { path: '/stock', label: 'Stock', icon: 'inventory_2' },
     { path: '/lookups', label: 'Lookups', icon: 'settings' },
