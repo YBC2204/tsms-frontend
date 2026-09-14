@@ -20,6 +20,9 @@ import { UserListComponent } from './users/user-list/user-list.component';
 import { UserFormComponent } from './users/user-form/user-form.component';
 import { AuthInterceptor } from './auth/auth.interceptor';
 import { ErrorPageComponent } from './error-page/error-page.component';
+import { GenericListComponent } from './shared/generic-list/generic-list.component';
+import { CallListComponent } from './call/call-list/call-list.component';
+import { CallFormComponent } from './call/call-form/call-form.component';
 
 @NgModule({
   declarations: [
@@ -35,6 +38,8 @@ import { ErrorPageComponent } from './error-page/error-page.component';
     UserListComponent,
     UserFormComponent,
     ErrorPageComponent,
+    CallListComponent,
+    CallFormComponent
   ],
   imports: [
     BrowserModule,
@@ -44,6 +49,7 @@ import { ErrorPageComponent } from './error-page/error-page.component';
     ReactiveFormsModule,
     AppRoutingModule,
     MaterialModule,
+    GenericListComponent
   ],
   providers: [
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
