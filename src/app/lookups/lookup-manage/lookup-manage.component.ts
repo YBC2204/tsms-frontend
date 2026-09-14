@@ -13,7 +13,8 @@ export class LookupManageComponent implements OnInit {
     { value: 'CUSTOMER_CATEGORY', label: 'Customer Category' },
     { value: 'JOB_POSITION', label: 'Job Position' },
     { value: 'BRAND', label: 'Brand' },
-    { value: 'BRANCH', label: 'Branch' }
+    { value: 'BRANCH', label: 'Branch' },
+    { value: 'COMPLAINT', label: 'Complaint'}
   ];
 
   selectedType = 'CUSTOMER_CATEGORY';
