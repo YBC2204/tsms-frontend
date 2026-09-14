@@ -8,6 +8,7 @@ import { LoginComponent } from './login/login.component';
 import { UserListComponent } from './users/user-list/user-list.component';
 import { AuthGuard } from './auth/auth.guard';
 import { ErrorPageComponent } from './error-page/error-page.component';
+import { CallListComponent } from './call/call-list/call-list.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -17,6 +18,7 @@ const routes: Routes = [
   { path: 'employees', component: EmployeeListComponent, canActivate: [AuthGuard] },
   { path: 'stock', component: StockListComponent, canActivate: [AuthGuard] },
   { path: 'lookups', component: LookupManageComponent, canActivate: [AuthGuard] },
+  { path: 'callrecords', component: CallListComponent, canActivate: [AuthGuard] } ,
   { path: 'users', component: UserListComponent, canActivate: [AuthGuard], data: { role: 'ADMIN' } },
   { path: '**', redirectTo: 'error' },
 ];
