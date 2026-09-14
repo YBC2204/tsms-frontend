@@ -115,6 +115,9 @@ export class CallFormComponent {
       this.isCompleted = true;
       this.form.disable();
     }
+    if(this.currentStatus === CallStatus.PENDING){
+      this.form.get('status')?.disable();
+    }
   }
 
   setupFormBehaviour(): void {
