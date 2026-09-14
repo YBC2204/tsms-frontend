@@ -1,7 +1,16 @@
 @import '@angular/material/prebuilt-themes/indigo-pink.css';
 
-html, body {
+html,
+body {
   height: 100%;
   margin: 0;
   font-family: Roboto, "Helvetica Neue", sans-serif;
+
+  .mat-mdc-form-field .mat-mdc-floating-label.mdc-floating-label {
+    overflow: visible;
+  }
+
+  mat-form-field{
+    padding-top: 3px;
+  }
 }
