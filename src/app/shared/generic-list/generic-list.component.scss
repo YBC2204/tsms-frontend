@@ -1,0 +1,59 @@
+.container {
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header h2 {
+  margin: 0;
+}
+
+.search-field {
+  width: 100%;
+  max-width: 400px;
+  margin-bottom: 20px;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+}
+
+.no-data {
+  text-align: center;
+  padding: 20px;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table.data-table {
+  table-layout: fixed;
+  // width comes from [style.min-width]="tableMinWidth" set in the template
+}
+
+// Sticky actions column
+.actions-column {
+  position: sticky;
+  right: 0;
+  z-index: 2;
+  background: white; // must match your row background or it'll show scrolled content through
+  box-shadow: -2px 0 4px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+th.actions-column {
+  z-index: 3; // header sits above sticky body cells
+  background: #fafafa; // match your header background
+}
