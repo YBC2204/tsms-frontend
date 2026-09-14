@@ -1,12 +1,10 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
-import { MatTableDataSource } from '@angular/material/table';
-import { MatPaginator } from '@angular/material/paginator';
-import { MatSort } from '@angular/material/sort';
 import { MatDialog } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Customer } from '../../models/models';
 import { CustomerService } from '../../services/customer.service';
 import { CustomerFormComponent } from '../customer-form/customer-form.component';
+import { ListConfig } from 'src/app/shared/generic-list/generic-list.model';
 
 @Component({
   selector: 'app-customer-list',
@@ -14,15 +12,58 @@ import { CustomerFormComponent } from '../customer-form/customer-form.component'
   styleUrls: ['./customer-list.component.scss']
 })
 export class CustomerListComponent implements OnInit {
-  displayedColumns: string[] = [
-    'customerId', 'customerName', 'contactPerson', 'mobileNo',
-    'emailId', 'category', 'distance', 'actions'
-  ];
-  dataSource = new MatTableDataSource<Customer>();
-  searchText = '';
-
-  @ViewChild(MatPaginator) paginator!: MatPaginator;
-  @ViewChild(MatSort) sort!: MatSort;
+  // displayedColumns: string[] = [
+  //   'customerId', 'customerName', 'contactPerson', 'mobileNo',
+  //   'emailId', 'category', 'distance', 'actions'
+  // ];
+  customers: Customer[] = [];
+  listConfig: ListConfig = {
+    title: 'Customer Management',
+    addButtonText: 'Add Customer',
+    searchPlaceholder:'Search by name, email, contact...',
+    noDataMessage:'No customers found',
+    columns: [
+      {
+        key: 'customerId',
+        label: 'ID',
+        sortable: true
+      },
+      {
+        key: 'customerName',
+        label: 'Customer Name',
+        sortable: true
+      },
+      {
+        key: 'contactPerson',
+        label: 'Contact Person',
+        sortable: true
+      },
+      {
+        key: 'mobileNo',
+        label: 'Mobile No.'
+      },
+      {
+        key: 'emailId',
+        label: 'Email'
+      },
+      {
+        key: 'category.name',
+        label: 'Category',
+        sortable: true
+      },
+      {
+        key: 'distance',
+        label: 'Distance',
+        sortable: true,
+        type: 'number',
+        suffix: ' km'
+      }
+    ],
+    actions: {
+      edit: true,
+      delete: true
+    }
+  };
 
   constructor(
     private customerService: CustomerService,
@@ -34,22 +75,14 @@ export class CustomerListComponent implements OnInit {
     this.loadCustomers();
   }
 
-  ngAfterViewInit(): void {
-    this.dataSource.paginator = this.paginator;
-    this.dataSource.sort = this.sort;
-  }
 
   loadCustomers(): void {
     this.customerService.getAll().subscribe({
       next: (data) => {
-        this.dataSource.data = data;
+        this.customers = data;
       },
       error: (err) => this.snackBar.open('Error loading customers', 'Close', { duration: 3000 })
     });
-  }
-
-  applyFilter(): void {
-    this.dataSource.filter = this.searchText.trim().toLowerCase();
   }
 
   openForm(customer?: Customer): void {
@@ -65,7 +98,11 @@ export class CustomerListComponent implements OnInit {
     });
   }
 
-  deleteCustomer(id: number): void {
+  deleteCustomer(customer: Customer): void {
+    const id = customer.customerId;
+    if (!id) {
+      return;
+    }
     if (confirm('Are you sure you want to delete this customer?')) {
       this.customerService.delete(id).subscribe({
         next: () => {
