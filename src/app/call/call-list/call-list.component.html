@@ -1,0 +1,7 @@
+<app-generic-list
+  [config]="listConfig"
+  [data]="callRecords"
+  (add)="openForm()"
+  (edit)="openForm($event)"
+  (delete)="deleteCallRecord($event)">
+</app-generic-list>

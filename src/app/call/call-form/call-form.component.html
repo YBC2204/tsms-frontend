@@ -1,0 +1,132 @@
+<h2 mat-dialog-title>{{ isEdit ? 'Edit' : 'Add' }} Call Record</h2>
+
+<mat-dialog-content>
+    <form [formGroup]="form" class="form-grid">
+        <!-- Customer -->
+        <mat-form-field appearance="outline">
+            <mat-label>Customer</mat-label>
+            <mat-select formControlName="customerId" required>
+                <mat-option *ngFor="let customer of customers" [value]="customer.customerId">
+                    {{ customer.customerName }}
+                </mat-option>
+            </mat-select>
+            <mat-error *ngIf="form.get('customerId')?.hasError('required')">
+                Required
+            </mat-error>
+        </mat-form-field>
+        <!-- Contact Person -->
+        <mat-form-field appearance="outline">
+            <mat-label>Contact Person</mat-label>
+            <input matInput formControlName="contactPerson">
+        </mat-form-field>
+        <!-- Contact Number -->
+        <mat-form-field appearance="outline">
+            <mat-label>Contact Number</mat-label>
+            <input matInput formControlName="contactNumber">
+        </mat-form-field>
+        <!-- Complaint -->
+        <mat-form-field appearance="outline">
+            <mat-label>Complaint</mat-label>
+            <mat-select formControlName="complaintId" required>
+                <mat-option *ngFor="let complaint of complaints" [value]="complaint.id">
+                    {{ complaint.name }}
+                </mat-option>
+            </mat-select>
+            <mat-error *ngIf="form.get('complaintId')?.hasError('required')">
+                Required
+            </mat-error>
+        </mat-form-field>
+
+        <!-- Call Date / Time -->
+        <mat-form-field appearance="outline">
+            <mat-label>Call Date & Time</mat-label>
+            <input matInput [value]="
+                  form.get('callDateTime')?.value
+                    | date:'dd/MM/yyyy hh:mm a'
+                " disabled>
+        </mat-form-field>
+
+        <!-- Call Logged By -->
+        <mat-form-field appearance="outline">
+            <mat-label>Call Logged By</mat-label>
+            <mat-select formControlName="callLoggedById" required>
+                <mat-option *ngFor="let employee of employees" [value]="employee.empNo">
+                    {{ employee.empName }}
+                </mat-option>
+            </mat-select>
+            <mat-error *ngIf="
+          form.get('callLoggedById')?.hasError('required')
+        ">Required
+            </mat-error>
+        </mat-form-field>
+
+        <!-- Assignee -->
+        <mat-form-field appearance="outline">
+            <mat-label>Assignee</mat-label>
+            <mat-select formControlName="assigneeId">
+                <mat-option [value]="null">
+                    Unassigned
+                </mat-option>
+                <mat-option *ngFor="let employee of employees" [value]="employee.empNo">
+                    {{ employee.empName }}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <!-- Assigned Date -->
+        <mat-form-field appearance="outline">
+            <mat-label>Assigned Date</mat-label>
+            <input matInput [matDatepicker]="assignedDatePicker" formControlName="assignedDate">
+            <mat-datepicker-toggle matIconSuffix [for]="assignedDatePicker">
+            </mat-datepicker-toggle>
+            <mat-datepicker #assignedDatePicker>
+            </mat-datepicker>
+            <mat-error *ngIf="
+          form.get('assignedDate')?.hasError('required')
+        ">
+                Required when an assignee is selected
+            </mat-error>
+        </mat-form-field>
+
+        <!-- Status -->
+        <mat-form-field appearance="outline">
+            <mat-label>Status</mat-label>
+            <mat-select formControlName="status">
+                <!-- Current status -->
+                <mat-option [value]="currentStatus">
+                    {{ getStatusLabel(currentStatus) }}
+                </mat-option>
+                <!-- Allowed next statuses -->
+                <mat-option *ngFor="let status of availableStatuses" [value]="status">
+                    {{ getStatusLabel(status) }}
+                </mat-option>
+            </mat-select>
+        </mat-form-field>
+
+        <!-- Reason -->
+        <mat-form-field appearance="outline" class="full-width" *ngIf="
+                form.get('status')?.value ===
+                CallStatus.ATTENDED_NOT_COMPLETED
+              ">
+            <mat-label>Reason</mat-label>
+            <textarea matInput formControlName="reason" rows="3">
+      </textarea>
+            <mat-error *ngIf="form.get('reason')?.hasError('required')">
+                Reason is required
+            </mat-error>
+        </mat-form-field>
+
+        <!-- Completed message -->
+        <div *ngIf="isCompleted" class="full-width completed-message">
+            <mat-icon>info</mat-icon>
+            <span>This call has been completed and cannot be modified.</span>
+        </div>
+    </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()">Close</button>
+    <button *ngIf="!isCompleted" mat-raised-button color="primary" (click)="onSubmit()" [disabled]="form.invalid">
+        {{ isEdit ? 'Update' : 'Save' }}
+    </button>
+</mat-dialog-actions>
