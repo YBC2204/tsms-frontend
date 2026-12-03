@@ -5,16 +5,16 @@ import { CallRecord } from 'src/app/models/call-record.model';
 import { CallRecordService } from 'src/app/services/call-record.service';
 import { ListConfig } from 'src/app/shared/generic-list/generic-list.model';
 import { CallFormComponent } from '../call-form/call-form.component';
+import { FilterConfig } from 'src/app/shared/generic-filter/generic-filter.model';
 
 @Component({
   selector: 'app-call-list',
   templateUrl: './call-list.component.html',
-  styleUrls: ['./call-list.component.scss']
+  styleUrls: ['./call-list.component.scss'],
 })
 export class CallListComponent {
-
   callRecords: CallRecord[] = [];
-  listConfig : ListConfig = {
+  listConfig: ListConfig = {
     title: 'Call Management',
     addButtonText: 'Add Call-Record',
     searchPlaceholder: 'Search by customer, complaint...',
@@ -23,7 +23,7 @@ export class CallListComponent {
       {
         key: 'callId',
         label: 'Call ID',
-        sortable: true
+        sortable: true,
       },
       {
         key: 'customerName',
@@ -38,63 +38,112 @@ export class CallListComponent {
       {
         key: 'complaint',
         label: 'Complaint',
-        sortable: true
+        sortable: true,
       },
       {
         key: 'callDateTime',
         label: 'Date',
         sortable: true,
-        type: 'datetime'
+        type: 'datetime',
       },
       {
         key: 'callLoggedBy',
         label: 'Logged By',
-        sortable: true
+        sortable: true,
       },
       {
         key: 'assignee',
         label: 'Assignee',
-        sortable: true
+        sortable: true,
       },
       {
         key: 'assignedDate',
         label: 'Assigned Date',
         sortable: true,
-        type: 'date'
+        type: 'date',
       },
       {
         key: 'status',
         label: 'Status',
-        sortable: true
+        sortable: true,
       },
       {
         key: 'reason',
         label: 'Reason',
-        sortable: true
+        sortable: true,
       },
       {
         key: 'modifiedBy',
         label: 'Modified By',
-        sortable: true
+        sortable: true,
       },
       {
         key: 'modifiedAt',
         label: 'Modified At',
         sortable: true,
-        type: 'datetime'
-      }
+        type: 'datetime',
+      },
     ],
     actions: {
       edit: true,
-      delete: true
-    }
+      delete: true,
+    },
+  };
+
+  filterConfig: FilterConfig = {
+    fields: [
+      {
+        key: 'customerId',
+        label: 'Customer',
+      },
+
+      {
+        key: 'status',
+        label: 'Status',
+        options: [
+          {
+            label: 'Pending',
+            value: 'PENDING',
+          },
+          {
+            label: 'Under Process',
+            value: 'UNDER_PROCESS',
+          },
+          {
+            label: 'Completed',
+            value: 'COMPLETED',
+          },
+          {
+            label: 'Attended - Not Completed',
+            value: 'ATTENDED_NOT_COMPLETED',
+          },
+        ],
+      },
+
+      {
+        key: 'complaintId',
+        label: 'Complaint',
+      },
+
+      {
+        key: 'assigneeId',
+        label: 'Assignee',
+      },
+
+      // {
+      //   key: 'callDateTime',
+      //   label: 'Call Date',
+      //   type: 'date',
+      //   operator: 'EQUALS'
+      // }
+    ]
   };
 
   constructor(
     private callRecordService: CallRecordService,
     private dialog: MatDialog,
-    private snackBar: MatSnackBar
-  ) { }
+    private snackBar: MatSnackBar,
+  ) {}
 
   ngOnInit(): void {
     this.loadCallRecords();
@@ -107,8 +156,10 @@ export class CallListComponent {
       },
       error: (error) => {
         console.error('Error fetching call records:', error);
-        this.snackBar.open('Failed to load call records', 'Close', { duration: 3000 });
-      }
+        this.snackBar.open('Failed to load call records', 'Close', {
+          duration: 3000,
+        });
+      },
     });
   }
 
@@ -117,10 +168,10 @@ export class CallListComponent {
     // You can use MatDialog to open a dialog with the form component
     const dialogRef = this.dialog.open(CallFormComponent, {
       width: '1000px',
-      data: callRecord || null
+      data: callRecord || null,
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe((result) => {
       if (result) {
         this.loadCallRecords(); // Reload the call records after adding/editing
       }
@@ -131,18 +182,22 @@ export class CallListComponent {
     // Logic to delete a call record
     // You can show a confirmation dialog before deletion
     const id = callRecord.callId;
-    if(!id) return;
+    if (!id) return;
 
-    if(confirm(`Are you sure you want to delete call record with ID ${id}?`)) {
+    if (confirm(`Are you sure you want to delete call record with ID ${id}?`)) {
       this.callRecordService.delete(id).subscribe({
         next: () => {
-          this.snackBar.open('Call record deleted successfully', 'Close', { duration: 3000 });
+          this.snackBar.open('Call record deleted successfully', 'Close', {
+            duration: 3000,
+          });
           this.loadCallRecords(); // Reload the call records after deletion
         },
         error: (error) => {
           console.error('Error deleting call record:', error);
-          this.snackBar.open('Failed to delete call record', 'Close', { duration: 3000 });
-        }
+          this.snackBar.open('Failed to delete call record', 'Close', {
+            duration: 3000,
+          });
+        },
       });
     }
   }
